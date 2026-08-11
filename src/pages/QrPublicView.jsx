@@ -1,26 +1,39 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, useSearchParams } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 
 export default function QrPublicView() {
   const { id } = useParams()
+  const [searchParams] = useSearchParams()
+  const diplom = searchParams.get('d')
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
 
   useEffect(() => {
     fetchData()
-  }, [id])
+  }, [id, diplom])
 
   const fetchData = async () => {
     try {
-      const { data: row, error } = await supabase
-        .from('qr_codes')
-        .select('qrcode_data, is_active')
-        .eq('qr_code_id', id)
-        .single()
+      let row = null
 
-      if (error || !row || !row.is_active) {
+      if (id) {
+        // Yangi QR: qr_code_id bo'yicha
+        const { data: r, error } = await supabase
+          .from('qr_codes')
+          .select('qrcode_data, is_active')
+          .eq('qr_code_id', id)
+          .single()
+        if (!error && r) row = r
+      } else if (diplom) {
+        // Eski QR: ?d=DIPLOM -> diplom raqami bo'yicha (faqat raqam)
+        const { data: r, error } = await supabase
+          .rpc('find_qr_by_diplom', { num: diplom })
+        if (!error && r && r.length > 0) row = r[0]
+      }
+
+      if (!row || row.is_active === false) {
         setNotFound(true)
         return
       }
@@ -48,7 +61,7 @@ export default function QrPublicView() {
       <div style={s.page}>
         <div style={s.center}>
           <p style={{ fontSize: '18px', fontWeight: '700', color: '#2c3e50' }}>Ma'lumot topilmadi</p>
-          <p style={{ color: '#8a9ab0', fontSize: '13px', marginTop: '6px' }}>ID: {id}</p>
+          <p style={{ color: '#8a9ab0', fontSize: '13px', marginTop: '6px' }}>{id ? `ID: ${id}` : `Diplom: ${diplom || ''}`}</p>
         </div>
       </div>
     )

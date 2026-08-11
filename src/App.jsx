@@ -9,7 +9,6 @@ import ProtectedRoute from './components/ProtectedRoute'
 import ViewCertificateWrapper from './components/ViewCertificateWrapper'
 import CertificateGenerator from './components/CertificateGenerator'
 import QrGenerator from './components/QrGenerator'
-import PublicViewPage from './pages/PublicViewPage'
 import QrPublicView from './pages/QrPublicView'
 import './App.css'
 
@@ -81,7 +80,7 @@ function App() {
           />
           <Route
             path="/view"
-            element={<PublicViewPage />}
+            element={<QrPublicView />}
           />
           <Route path="/:id" element={<QrPublicView />} />
         </Routes>

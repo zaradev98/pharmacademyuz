@@ -43,6 +43,7 @@ export default function ViewCertificate({ data = {}, onClose }) {
     directorName,
     verificationPhone: source.verificationPhone || '',
     qrImageUrl: source.qr_image_url || source.qrImageUrl || '',
+    qrCodeId: source.qr_code_id || source.qrCodeId || '',
   };
   
   useEffect(() => {
@@ -58,13 +59,17 @@ export default function ViewCertificate({ data = {}, onClose }) {
   }, [formData.fullName]);
 
   const formatQRText = () => {
-    // Diplom raqamini encode qilib, view sahifasiga URL yasaymiz
+    // Yangi usul: qr_code_id bo'yicha to'g'ridan-to'g'ri
+    if (formData.qrCodeId) {
+      return `https://imhone.uz/${formData.qrCodeId}`;
+    }
+
+    // Eski sertifikatlar uchun fallback: diplom raqami bo'yicha
     if (formData.diplomNumber) {
       const encodedDiplom = encodeURIComponent(formData.diplomNumber);
       return `https://imhone.uz/view?d=${encodedDiplom}`;
     }
 
-    // Agar diplom raqami bo'lmasa, fallback URL
     return 'https://imhone.uz/view';
   };
 

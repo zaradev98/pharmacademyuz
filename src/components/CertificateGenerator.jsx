@@ -38,6 +38,24 @@ export default function CertificateGenerator() {
     return JSON.stringify(formData);
   };
 
+  // process/qr_text maydonlarini qr_codes uchun chiroyli o'zbekcha kalitlarga o'giradi
+  const buildQrCodeData = (f) => {
+    const data = {};
+    if (f.fullName) data["F.I.SH"] = f.fullName;
+    if (f.passport) data["PASPORT MA'LUMOTLARI"] = f.passport;
+    if (f.certificateNumber) data["SERTIFIKAT RAQAMI"] = f.certificateNumber;
+    if (f.registrationNumber) data["QAYD RAQAMI"] = f.registrationNumber;
+    if (f.diplomaNumber) data["DIPLOM RAQAMI"] = f.diplomaNumber;
+    if (f.organizationName) data["YO'NALISH NOMI"] = f.organizationName;
+    if (f.validFrom && f.validTo) data["MUDDATI"] = `${formatDate(f.validFrom)}-${formatDate(f.validTo)}`;
+    if (f.durationYears) data["AMAL QILISH MUDDATI"] = f.durationYears;
+    if (f.hours) data["MALAKA OSHIRISH SOATI"] = f.hours;
+    if (f.issueDate) data["BERILGAN SANA"] = formatDate(f.issueDate);
+    if (f.director) data["DIREKTOR"] = f.director;
+    if (f.verificationPhone) data["ALOQA"] = f.verificationPhone;
+    return data;
+  };
+
   // Sertifikat yaratish tugmasi bosilganda preview sahifasiga yo'naltirish
   const generateCertificate = async () => {
     if (!formData.fullName || !formData.certificateNumber) {
@@ -47,12 +65,24 @@ export default function CertificateGenerator() {
     setLoading(true);
     setMessage('');
     try {
+      // 1. qr_codes ga chiroyli kalitlar bilan yozamiz -> qr_code_id olamiz (public QR ko'rish uchun)
+      const qrcode_data = buildQrCodeData(formData);
+      const { data: qrRow, error: qrError } = await supabase
+        .from('qr_codes')
+        .insert({ qrcode_data })
+        .select('qr_code_id')
+        .single();
+      if (qrError) throw qrError;
+      const qrCodeId = qrRow.qr_code_id;
+
+      // 2. process ga to'liq JSON (eski usul) + qr_code_id yozamiz (sertifikat render + tarix uchun)
+      const fullData = { ...formData, qr_code_id: qrCodeId };
       const processInsert = {
         user_id: user.id,
         title: formData.fullName || 'Sertifikat',
         description: `Sertifikat: ${formData.certificateNumber}`,
         diplom_number: formData.diplomaNumber, // Diplom raqamini saqlash
-        qr_text: JSON.stringify(formData),
+        qr_text: JSON.stringify(fullData),
         qr_image_url: 'local',
         file_path: 'local' // Keyinroq yangilanadi
       };
@@ -65,7 +95,7 @@ export default function CertificateGenerator() {
 
       // ViewCertificate uchun localStorage'ga yozishdan oldin eskisini o'chirish
       localStorage.removeItem('certificateData');
-      localStorage.setItem('certificateData', JSON.stringify(formData));
+      localStorage.setItem('certificateData', JSON.stringify(fullData));
       // AsyncStorage (Supabase insert) tugagandan keyin dashboard ochilsin
       window.location.href = '/dashboard';
     } catch (error) {
