@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate, useSearchParams } from 'react-router-dom'
 import { AuthProvider } from './AuthContext'
 
 import Login from './components/Login'
@@ -13,12 +13,23 @@ import PublicViewPage from './pages/PublicViewPage'
 import QrPublicView from './pages/QrPublicView'
 import './App.css'
 
+// Root manzilni boshqarish: ?d= (diplom raqami) bo'lsa view'ga, bo'lmasa dashboard'ga.
+// Bu imh-trade.uz/?d=DIPLOM kabi eski QR'lar shu app'da ochilishini ta'minlaydi.
+function RootRoute() {
+  const [searchParams] = useSearchParams()
+  const diplom = searchParams.get('d')
+  if (diplom) {
+    return <Navigate to={`/view?d=${encodeURIComponent(diplom)}`} replace />
+  }
+  return <Navigate to="/dashboard" replace />
+}
+
 function App() {
   return (
     <AuthProvider>
       <Router>
         <Routes>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/" element={<RootRoute />} />
           <Route path="/login" element={<Login />} />
           <Route
             path="/dashboard"
