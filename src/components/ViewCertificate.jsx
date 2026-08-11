@@ -58,10 +58,10 @@ export default function ViewCertificate({ data = {}, onClose }) {
   }, [formData.fullName]);
 
   const formatQRText = () => {
-    // Diplom raqamini encode qilib, qisqa URL yasaymiz
+    // Diplom raqamini encode qilib, view sahifasiga URL yasaymiz
     if (formData.diplomNumber) {
       const encodedDiplom = encodeURIComponent(formData.diplomNumber);
-      return `https://imh-trade.uz/?d=${encodedDiplom}`;
+      return `https://imhone.uz/view?d=${encodedDiplom}`;
     }
 
     // Agar diplom raqami bo'lmasa, fallback URL
