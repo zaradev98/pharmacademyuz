@@ -251,76 +251,32 @@ export default function ViewCertificate({ data = {}, onClose }) {
               />
             </div>
 
-            {/* Top Left Text - O'zbekiston Respublikasi */}
+            {/* Top Right Text - Muassasa nomi (logodan o'ngdagi zonaning 3/5 nuqtasida markazlashgan, Y markazi logo bilan bir xil) */}
             <div style={{
               position: 'absolute',
-              top: '300px',
-              left: '400px',
-              width: '1000px',
-              textAlign: 'center',
-              textTransform: 'uppercase',
-              lineHeight: '1.4'
-            }}>
-              <div style={{
-                fontSize: '62px',
-                fontWeight: '900',
-                color: '#000',
-                marginBottom: '8px',
-                letterSpacing: '0px'
-              }}>
-                O'ZBEKISTON RESPUBLIKASI
-              </div>
-              <div style={{
-                fontSize: '56px',
-                fontWeight: '800',
-                color: '#000',
-                letterSpacing: '0px'
-              }}>
-                OLIY TA'LIM FAN VA
-              </div>
-              <div style={{
-                fontSize: '56px',
-                fontWeight: '800',
-                color: '#000',
-                letterSpacing: '0px'
-              }}>
-                INNOVATSIYA VAZIRLIGI
-              </div>
-            </div>
-
-            {/* Top Right Text - English */}
-            <div style={{
-              position: 'absolute',
-              top: '300px',
-              right: '400px',
+              top: '341px',
+              left: '2533px',
+              transform: 'translateX(-50%)',
               width: '1200px',
               textAlign: 'center',
               textTransform: 'uppercase',
-              lineHeight: '1.4'
+              lineHeight: '1.2'
             }}>
               <div style={{
-                fontSize: '56px',
-                fontWeight: '800',
+                fontSize: '78px',
+                fontWeight: '900',
                 color: '#000',
                 letterSpacing: '0px'
               }}>
-                MINISTRY OF HIGHER EDUCATION,
+                IMH-TRADE NODAVLAT
               </div>
               <div style={{
-                fontSize: '56px',
-                fontWeight: '800',
+                fontSize: '78px',
+                fontWeight: '900',
                 color: '#000',
                 letterSpacing: '0px'
               }}>
-                SCIENCE AND INNOVATION OF THE
-              </div>
-              <div style={{
-                fontSize: '56px',
-                fontWeight: '800',
-                color: '#000',
-                letterSpacing: '0px'
-              }}>
-                REPUBLIC OF UZBEKISTAN
+                TA'LIM MUASSASASI
               </div>
             </div>
 
