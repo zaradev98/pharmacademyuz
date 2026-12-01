@@ -27,6 +27,14 @@ export default function ViewCertificate({ data = {}, onClose }) {
   const source = Object.keys(data).length > 0 ? data : localData;
 
 
+  const formatDate = (dateString) => {
+    if (!dateString) return '';
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateString);
+    if (!match) return dateString;
+    const [, year, month, day] = match;
+    return `${day}.${month}.${year}`;
+  };
+
   const directorName = source.director || source.directorName || "M.Z.NURULLAYEVA";
   const formData = {
     fullName: source.fullName || '',
@@ -35,11 +43,11 @@ export default function ViewCertificate({ data = {}, onClose }) {
     qaydNumber: source.registrationNumber || '',
     courseTitle: source.organizationName+"(GPP)" || '',
     durationYears: source.durationYears || '',
-    startDate: source.validFrom || '',
-    endDate: source.validTo || '',
+    startDate: formatDate(source.validFrom) || '',
+    endDate: formatDate(source.validTo) || '',
     studyPeriod: source.studyPeriod || '',
     hours: source.hours || '',
-    registerDate: source.issueDate || '',
+    registerDate: formatDate(source.issueDate) || '',
     directorName,
     verificationPhone: source.verificationPhone || '',
     qrImageUrl: source.qr_image_url || source.qrImageUrl || '',
